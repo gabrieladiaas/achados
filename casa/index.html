@@ -34,7 +34,7 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12px;line-
 <script>
 (function () {
   const GA_MEASUREMENT_ID = "G-8561HKRWX1"; // Substituir pelo ID real do fluxo Web no GA4.
-  if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || GA_MEASUREMENT_ID === "G-8561HKRWX1") return;
+  if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID)) return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
