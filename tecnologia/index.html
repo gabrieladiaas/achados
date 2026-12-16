@@ -30,4 +30,73 @@
 <section class="community" aria-label="Comunidade"><a href="https://chat.whatsapp.com/BU3aCY5fnbWKyEo3SDUFRL" target="_blank" rel="noopener noreferrer">♡ Receber ofertas no WhatsApp</a><a href="https://whatsapp.com/channel/0029VbEqoiM2P59jDnA00Z0R" target="_blank" rel="noopener noreferrer">✦ Acompanhar o canal</a></section>
 <a class="back" href="../">← Voltar ao catálogo completo</a>
 <footer>Links de afiliada. A Gabi pode receber comissão por compras qualificadas, sem custo adicional para você. Preços e disponibilidade podem mudar na loja.</footer>
-</main></body></html>
+</main>
+<!-- GA4: quando a propriedade estiver criada, substitua o valor abaixo pelo ID G-XXXXXXXXXX. -->
+<script>
+(function () {
+  var GA4_MEASUREMENT_ID = "COLOCAR_ID_GA4_AQUI";
+  if (!/^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID)) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  var tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_MEASUREMENT_ID;
+  document.head.appendChild(tag);
+  gtag("js", new Date());
+  gtag("config", GA4_MEASUREMENT_ID);
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (!link) return;
+
+    var href = link.href || "";
+    var product = link.matches("a.item");
+    var category = href.indexOf("#") > -1 && link.closest("nav");
+    var group = href.indexOf("chat.whatsapp.com/") > -1;
+    var channel = href.indexOf("whatsapp.com/channel/") > -1;
+
+    if (product) {
+      var name = link.querySelector(".name");
+      var store = link.querySelector(".loja");
+      var section = link.closest(".store");
+      var categoryName = section && section.querySelector(".store-title");
+      gtag("event", "select_item", {
+        item_list_name: categoryName ? categoryName.textContent.trim() : "Catalogo Achadinhos da Gabi",
+        items: [{
+          item_id: href,
+          item_name: name ? name.textContent.trim() : "Produto do catalogo",
+          affiliation: store ? store.textContent.trim() : "Loja afiliada",
+          item_category: categoryName ? categoryName.textContent.trim() : "Achadinhos"
+        }],
+        link_url: href
+      });
+      gtag("event", "affiliate_product_click", {
+        product_name: name ? name.textContent.trim() : "Produto do catalogo",
+        store_name: store ? store.textContent.trim() : "Loja afiliada",
+        link_url: href
+      });
+    } else if (group) {
+      gtag("event", "click_whatsapp_group", {
+        link_url: href,
+        link_text: link.textContent.trim()
+      });
+    } else if (channel) {
+      gtag("event", "click_whatsapp_channel", {
+        link_url: href,
+        link_text: link.textContent.trim()
+      });
+    } else if (category) {
+      gtag("event", "select_content", {
+        content_type: "category",
+        item_id: href.replace("#", ""),
+        item_name: link.textContent.trim()
+      });
+    }
+  });
+})();
+</script>
+
+</body></html>
