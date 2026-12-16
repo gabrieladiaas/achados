@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gabrieladiaas.github.io/achados/</loc>
-  </url>
+  <url><loc>https://gabrieladiaas.github.io/achados/</loc></url>
+  <url><loc>https://gabrieladiaas.github.io/achados/casa/</loc></url>
+  <url><loc>https://gabrieladiaas.github.io/achados/tecnologia/</loc></url>
+  <url><loc>https://gabrieladiaas.github.io/achados/produtos-uteis-e-baratos/</loc></url>
 </urlset>
