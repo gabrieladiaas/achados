@@ -72,6 +72,56 @@ footer .handle{font-size:14px}
 </style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Achadinhos da Gabi","url":"https://gabrieladiaas.github.io/achados/","description":"Ofertas e produtos selecionados para casa, tecnologia, beleza e estilo."}
 </script>
+<!-- GA4: pronto para ativar quando o ID de medição for inserido -->
+<script>
+(function () {
+  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // Substituir pelo ID real do fluxo Web no GA4.
+  if (!/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    const url = new URL(link.href, window.location.href);
+    const pagePath = window.location.pathname;
+
+    if (link.matches('a.item')) {
+      const card = link;
+      const itemName = card.querySelector('.name')?.textContent?.trim() || card.getAttribute('aria-label') || 'Produto sem nome';
+      const store = card.querySelector('.loja')?.textContent?.trim() || 'Loja não identificada';
+      const category = card.closest('.store')?.querySelector('.store-title')?.textContent?.trim() || 'Catálogo';
+      gtag('event', 'select_item', {
+        item_list_name: category,
+        items: [{ item_name: itemName, item_brand: store, item_category: category }]
+      });
+      gtag('event', 'affiliate_store_click', {
+        item_name: itemName,
+        store: store,
+        item_category: category,
+        destination_domain: url.hostname,
+        page_path: pagePath
+      });
+      return;
+    }
+
+    if (url.hostname === 'chat.whatsapp.com') {
+      gtag('event', 'whatsapp_group_click', { page_path: pagePath });
+      return;
+    }
+
+    if (url.hostname === 'whatsapp.com') {
+      gtag('event', 'whatsapp_channel_click', { page_path: pagePath });
+      return;
+    }
+  });
+})();
+</script>
 </head><body><div class="wrap">
 <header><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
 <h1><b>achadinhos</b><span>da Gabi</span></h1>
